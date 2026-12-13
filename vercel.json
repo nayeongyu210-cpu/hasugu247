@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/router.js": {
+      "includeFiles": "{lib/**,assets/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/router?kind=home" },
+    { "source": "/about", "destination": "/api/router?kind=static&page=about" },
+    { "source": "/pricing", "destination": "/api/router?kind=static&page=pricing" },
+    { "source": "/regions", "destination": "/api/router?kind=directory" },
+    { "source": "/regions/:path*", "destination": "/api/router?kind=region&path=:path*" },
+    { "source": "/workcases", "destination": "/api/router?kind=workcases" },
+    { "source": "/workcases/:slug", "destination": "/api/router?kind=workcase&slug=:slug" },
+    { "source": "/sitemap.xml", "destination": "/api/router?kind=sitemap" },
+    { "source": "/sitemap-core.xml", "destination": "/api/router?kind=sitemap&section=core" },
+    { "source": "/sitemap-regions.xml", "destination": "/api/router?kind=sitemap&section=regions" },
+    { "source": "/sitemap-services.xml", "destination": "/api/router?kind=sitemap&section=services" },
+    { "source": "/sitemap-cases.xml", "destination": "/api/router?kind=sitemap&section=cases" },
+    { "source": "/rss.xml", "destination": "/api/router?kind=rss" },
+    { "source": "/llms.txt", "destination": "/api/router?kind=llms" }
+  ]
+}

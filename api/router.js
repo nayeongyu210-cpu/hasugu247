@@ -1,0 +1,53 @@
+const renderer = require('../lib/renderer.cjs');
+
+module.exports = (req, res) => {
+  const q = req.query || {};
+  const kind = String(q.kind || 'home');
+
+  try {
+    if (kind === 'sitemap') {
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+      return res.status(200).send(renderer.renderSitemap(String(q.section || '')));
+    }
+    if (kind === 'rss') {
+      res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+      return res.status(200).send(renderer.renderRss());
+    }
+    if (kind === 'llms') {
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+      return res.status(200).send(renderer.renderLlmsTxt());
+    }
+
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+
+    if (kind === 'home') return res.status(200).send(renderer.renderHome());
+    if (kind === 'directory') return res.status(200).send(renderer.renderDirectory());
+    if (kind === 'workcases') return res.status(200).send(renderer.renderWorkcasesList());
+    if (kind === 'static') return res.status(200).send(renderer.renderStaticPage(String(q.page || 'about')));
+
+    if (kind === 'workcase') {
+      const html = renderer.renderWorkcaseDetail(String(q.slug || ''));
+      if (!html) return res.status(404).send('Not Found');
+      return res.status(200).send(html);
+    }
+
+    if (kind === 'region') {
+      const parsed = renderer.parseRegionRoute(q.path || '');
+      if (!parsed) return res.status(404).send('Region Not Found');
+      if (parsed.redirect) {
+        res.setHeader('Location', renderer.urlPath(parsed.region, parsed.service));
+        return res.status(301).end();
+      }
+      return res.status(200).send(renderer.renderRegion(parsed.region, parsed.service));
+    }
+
+    return res.status(404).send('Not Found');
+  } catch (err) {
+    console.error(err);
+    return res.status(500).send('Internal Server Error');
+  }
+};

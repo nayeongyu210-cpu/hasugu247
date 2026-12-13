@@ -1,0 +1,9 @@
+{
+  "name": "hasugu247",
+  "version": "1.0.0",
+  "private": true,
+  "description": "하수구해결대 전국 365일 24시 하수구·싱크대·변기막힘·고압세척·누수탐지 공식 웹사이트",
+  "engines": {
+    "node": ">=18"
+  }
+}
