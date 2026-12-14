@@ -5,6 +5,10 @@ module.exports = (req, res) => {
   const kind = String(q.kind || 'home');
 
   try {
+    if (kind === 'areas') {
+      res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');
+      return res.status(200).json(renderer.areaIndex());
+    }
     if (kind === 'sitemap') {
       res.setHeader('Content-Type', 'application/xml; charset=utf-8');
       res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
