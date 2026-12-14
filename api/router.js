@@ -30,7 +30,7 @@ module.exports = (req, res) => {
 
     if (kind === 'home') return res.status(200).send(renderer.renderHome());
     if (kind === 'directory') return res.status(200).send(renderer.renderDirectory());
-    if (kind === 'workcases') return res.status(200).send(renderer.renderWorkcasesList(String(q.sido || '')));
+    if (kind === 'workcases') return res.status(200).send(renderer.renderWorkcasesList(String(q.sido || ''), q.page));
     if (kind === 'static') return res.status(200).send(renderer.renderStaticPage(String(q.page || 'about')));
 
     if (kind === 'workcase') {
