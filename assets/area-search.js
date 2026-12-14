@@ -1,71 +1,62 @@
 (() => {
   const form = document.querySelector('.area-form');
-  const input = form.querySelector('input');
-  const results = document.querySelector('.area-results');
-  let index, timer, generation = 0;
-  const compact = value => value.normalize().replace(/[\s·.-]/g, '');
-  function loadAreas() {
-    if (!index) index = fetch('/api/router?kind=areas').then(response => {
-      if (!response.ok) throw Error('areas');
-      return response.json();
-    }).then(rows => rows.map(([key, label, aliases]) => ({
-      key, label, full: compact(label), last: compact(label.split(' ').pop()),
-      terms: (label + ' ' + aliases).normalize(),
-      prefixes: label.split(' ').slice(0,-1).flatMap(x => [x,x.replace(/[시군구]$/, '')])
-    }))).catch(() => { index = null; return null; });
-    return index;
+  const [province, city, town] = form.querySelectorAll('select');
+  const message = document.querySelector('.area-message');
+  const groups = new Map();
+  const collator = new Intl.Collator('ko', {numeric:true});
+  function populate(select, placeholder, options) {
+    select.replaceChildren(new Option(placeholder, ''));
+    const entries = [...options].sort(([a], [b]) => collator.compare(a,b));
+    for (const [name, key] of entries) select.add(new Option(name, key));
+    select.disabled = !entries.length;
   }
-  function rank(area, query, words) {
-    if (area.full === query) return 0;
-    if (area.last === query) return 1;
-    if (area.full.endsWith(query)) return 2;
-    if (area.last.startsWith(query)) return 3;
-    if (area.full.includes(query)) return 4;
-    if (words.every(w => area.terms.includes(w))) return 5;
-    if (area.prefixes.some(prefix => prefix.length >= 2 && query.startsWith(prefix) &&
-        query.length >= prefix.length + 2 && area.terms.includes(query.slice(prefix.length)))) return 5;
-    return 6;
+  function updateTowns() {
+    const towns = groups.get(province.value)?.get(city.value)?.towns || [];
+    populate(town, '읍·면·동 선택', towns);
   }
-  async function find() {
-    const current = ++generation;
-    const query = compact(input.value);
-    const words = input.value.trim().split(/\s+/).map(compact);
-    results.hidden = false;
-    if (!query) {
-      results.textContent = '찾으시는 시·군·구 또는 동 이름을 입력해 주세요.';
-      input.focus();
-      return;
-    }
-    results.textContent = '지역을 찾고 있습니다…';
-    const rows = await loadAreas();
-    if (current !== generation) return;
-    if (!rows) {
-      results.textContent = '검색 목록을 불러오지 못했습니다. 전체 지역에서 시·도를 선택해 주세요.';
-      return;
-    }
-    const matches = rows.map(area => ({area, score:rank(area, query, words)}))
-      .filter(item => item.score < 6).sort((a,b) => a.score-b.score || a.area.label.length-b.area.label.length);
-    results.textContent = matches.length ? '' : '일치하는 지역이 없습니다. 시·군·구나 동 이름으로 다시 검색해 주세요.';
-    for (const {area} of matches.slice(0,12)) {
-      const a = document.createElement('a');
-      a.href = '/regions/' + area.key.split('/').map(encodeURIComponent).join('/');
-      a.textContent = area.label;
-      results.append(a);
-    }
-    if (matches.length > 12) {
-      const note = document.createElement('small');
-      note.textContent = '검색 결과 중 12개를 표시합니다. 시·군·구와 동 이름을 함께 입력하면 더 정확하게 찾을 수 있어요.';
-      results.append(note);
-    }
+  function updateCities() {
+    const cities = groups.get(province.value) || new Map();
+    populate(city, '시·군·구 선택', [...cities].map(([key, item]) => [item.name, key]));
+    if (cities.size === 1) city.selectedIndex = 1;
+    city.required = ['gwangju','jeonnam'].includes(province.value);
+    updateTowns();
   }
-  input.addEventListener('focus', loadAreas);
-  input.addEventListener('input', () => {
-    generation++;
-    clearTimeout(timer);
-    results.hidden = true;
-    if (input.value.trim()) timer = setTimeout(find, 160);
+  function build(rows) {
+    for (const [key] of rows) {
+      let [area, district, neighborhood] = key.split('/');
+      if (!district) continue;
+      if (area === 'jeonnam-gwangju') area = district.endsWith('구') ? 'gwangju' : 'jeonnam';
+      const cityKey = area === 'sejong' ? 'sejong/세종시' : key.split('/').slice(0,2).join('/');
+      if (!groups.has(area)) groups.set(area, new Map());
+      const cities = groups.get(area);
+      if (!cities.has(cityKey)) cities.set(cityKey,{name:cityKey.split('/')[1].replaceAll('-',' '), towns:new Map()});
+      const towns = cities.get(cityKey).towns;
+      if (neighborhood && (!towns.has(neighborhood) || !key.includes('(직할)'))) {
+        towns.set(neighborhood.replaceAll('-',' '),key);
+      }
+    }
+    updateCities();
+  }
+  province.addEventListener('change',updateCities);
+  city.addEventListener('change',updateTowns);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const key = town.value || city.value || province.value;
+    if (!key || key === 'gwangju' || key === 'jeonnam') return;
+    location.assign('/regions/' + key.split('/').map(encodeURIComponent).join('/'));
   });
-  form.addEventListener('submit', e => { e.preventDefault(); clearTimeout(timer); find(); });
-  const q = new URLSearchParams(location.search).get('q');
-  if (q) { input.value = q.slice(0,50); find(); }
+  province.disabled = true;
+  const submit = form.querySelector('button');
+  submit.disabled = true;
+  fetch('/api/router?kind=areas').then(res => {
+    if (!res.ok) throw Error('areas');
+    return res.json();
+  }).then(rows => {
+    build(rows);
+    province.disabled = false;
+    submit.disabled = false;
+  }).catch(() => {
+    message.hidden = false;
+    message.innerHTML = '지역 목록을 불러오지 못했습니다. <a href="/regions#province-list">시·도별 목록에서 선택해 주세요.</a>';
+  });
 })();
