@@ -253,10 +253,10 @@ a{color:inherit;text-decoration:none}
 .home h1 b{font-size:1.55em;color:#67f4cf;font-weight:920}
 .home .hero-eyebrow{font-size:19px}
 .home .hero-sub{font-size:16px}
-.home .main-photo{object-position:50% 38%;width:min(70%,1120px)}
+.home .main-photo{object-position:50% 62%;width:min(70%,940px);mask-image:linear-gradient(90deg,transparent,#000 33%)}
 .home::before{background:linear-gradient(90deg,#071f25 30%,#071f25ea 36%,#071f2538 55%,transparent 70%)}
 @media(min-width:1600px){
- .home .main-photo{right:calc(50% - 800px);mask-image:linear-gradient(90deg,transparent,#000 32%,#000 85%,transparent)}
+ .home .main-photo{right:calc(50% - 770px);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 87%,transparent)}
 }
 .area-finder{background:#eaf7f3;padding:32px 0}
 .area-finder .wrap{position:relative}
@@ -307,8 +307,8 @@ a{color:inherit;text-decoration:none}
 }
 @media(max-width:780px){
  .home{padding:clamp(168px,48vw,302px) 0 26px}
- .home .main-photo{width:100%;object-position:center 40%}
- .home::before{background:linear-gradient(0deg,#071f25 0%,#071f25da 30%,transparent 63%)}
+ .home .main-photo{width:100%;object-position:center 60%;mask-image:none}
+ .home::before{background:linear-gradient(0deg,#071f25 0%,#071f25de 24%,transparent 46%)}
  .home .hero-eyebrow{font-size:16px}
  .home h1{font-size:clamp(23px,6.4vw,32px);margin:14px 0 9px}
  .home h1 em{margin-top:0}
