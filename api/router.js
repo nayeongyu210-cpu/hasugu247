@@ -33,6 +33,12 @@ module.exports = (req, res) => {
     if (kind === 'workcases') return res.status(200).send(renderer.renderWorkcasesList(String(q.sido || ''), q.page));
     if (kind === 'static') return res.status(200).send(renderer.renderStaticPage(String(q.page || 'about')));
 
+    if (kind === 'service') {
+      const html = renderer.renderServicePage(String(q.service || ''));
+      if (!html) return res.status(404).send('Not Found');
+      return res.status(200).send(html);
+    }
+
     if (kind === 'workcase') {
       const html = renderer.renderWorkcaseDetail(String(q.slug || ''));
       if (!html) return res.status(404).send('Not Found');

@@ -9,6 +9,7 @@
     { "source": "/", "destination": "/api/router?kind=home" },
     { "source": "/about", "destination": "/api/router?kind=static&page=about" },
     { "source": "/pricing", "destination": "/api/router?kind=static&page=pricing" },
+    { "source": "/services/:service", "destination": "/api/router?kind=service&service=:service" },
     { "source": "/regions", "destination": "/api/router?kind=directory" },
     { "source": "/regions/:path*", "destination": "/api/router?kind=region&path=:path*" },
     { "source": "/workcases", "destination": "/api/router?kind=workcases" },
