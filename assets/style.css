@@ -477,3 +477,42 @@ a{color:inherit;text-decoration:none}
 }
 
 .price-row .price-labor-note{display:block;margin-top:3px;font-size:13px;line-height:1.5;font-weight:600;color:var(--muted);text-align:right;white-space:nowrap}
+
+/* Review Marquee Slider & UI Motion Effects */
+.review-marquee{position:relative;overflow:hidden;padding:8px 0 16px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%)}
+.review-track{display:flex;gap:16px;width:max-content;animation:reviewMarquee 52s linear infinite}
+.review-marquee:hover .review-track,.review-marquee:active .review-track{animation-play-state:paused}
+.review-card{flex:0 0 340px;max-width:340px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.review-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px #051c4214;border-color:#93c5fd}
+.review-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.review-card small{color:var(--blue-dark);font-weight:800;font-size:13px;margin:0}
+.review-stars{color:#f59e0b;font-size:13px;letter-spacing:1px;white-space:nowrap}
+.review-card p{font-size:14.5px;line-height:1.68;color:var(--text);margin:0}
+.review-card .author{display:block;margin-top:14px;font-size:13px;color:var(--muted);font-weight:700}
+
+.hero .intro{animation:heroFadeUp .55s ease-out both}
+.team-art{animation:heroFloat 5.5s ease-in-out infinite alternate}
+.btn-primary,.consult-phone{transition:transform .18s ease,box-shadow .2s ease,background .18s ease}
+.btn-primary:hover,.consult-phone:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0057e742}
+.consult-kakao{transition:transform .18s ease,box-shadow .2s ease}
+.consult-kakao:hover{transform:translateY(-2px);box-shadow:0 8px 20px #fee50055}
+.symptoms button,.price-reasons section,.case-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .18s ease}
+.symptoms button:hover,.price-reasons section:hover{transform:translateY(-3px);box-shadow:0 10px 22px #051c4210}
+.case-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #051c4216}
+.case-thumb{transition:transform .35s ease}
+.case-card:hover .case-thumb{transform:scale(1.035)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .48s ease,transform .48s ease}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+
+@keyframes reviewMarquee{0%{transform:translateX(0)}100%{transform:translateX(calc(-50% - 8px))}}
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroFloat{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@media(max-width:780px){
+ .review-card{flex:0 0 286px;max-width:286px;padding:18px}
+ .review-track{animation-duration:42s}
+}
+@media(prefers-reduced-motion:reduce){
+ .review-track,.hero .intro,.team-art{animation:none!important}
+ .reveal{opacity:1;transform:none;transition:none}
+}
