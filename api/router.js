@@ -42,6 +42,7 @@ module.exports = (req, res) => {
     if (kind === 'region') {
       const parsed = renderer.parseRegionRoute(q.path || '');
       if (!parsed) return res.status(404).send('Region Not Found');
+      if (parsed.guide) return res.status(200).send(renderer.renderLivingGuide(parsed.guide));
       if (parsed.redirect) {
         res.setHeader('Location', renderer.urlPath(parsed.region, parsed.service));
         return res.status(301).end();

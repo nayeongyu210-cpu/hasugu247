@@ -12,7 +12,7 @@
   }
   function updateTowns() {
     const towns = groups.get(province.value)?.get(city.value)?.towns || [];
-    populate(town, '읍·면·동 선택', towns);
+    populate(town, '읍·면·동·생활지역 선택', towns);
   }
   function updateCities() {
     const cities = groups.get(province.value) || new Map();
@@ -24,7 +24,8 @@
   function build(rows) {
     for (const [key] of rows) {
       let [area, district, neighborhood] = key.split('/');
-      if (!district) continue;
+      if (!district || area === 'living-areas') continue;
+      if (area === 'sejong' && !neighborhood && key !== 'sejong/세종시') neighborhood = district;
       if (area === 'jeonnam-gwangju') area = district.endsWith('구') ? 'gwangju' : 'jeonnam';
       const cityKey = area === 'sejong' ? 'sejong/세종시' : key.split('/').slice(0,2).join('/');
       if (!groups.has(area)) groups.set(area, new Map());
@@ -48,7 +49,7 @@
   province.disabled = true;
   const submit = form.querySelector('button');
   submit.disabled = true;
-  fetch('/api/router?kind=areas').then(res => {
+  fetch('/api/router?kind=areas&v=3').then(res => {
     if (!res.ok) throw Error('areas');
     return res.json();
   }).then(rows => {
