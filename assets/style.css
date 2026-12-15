@@ -475,3 +475,5 @@ a{color:inherit;text-decoration:none}
  .price-reasons h4 br{display:none}
  .price-notice-process strong{font-size:14px}
 }
+
+.price-row .price-labor-note{display:block;margin-top:3px;font-size:13px;line-height:1.5;font-weight:600;color:var(--muted);text-align:right;white-space:nowrap}
