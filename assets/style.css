@@ -453,8 +453,25 @@ a{color:inherit;text-decoration:none}
  .consult-dock-area strong{display:inline;font-size:11px;margin:0}
 }
 
-.price-notice{display:flex;align-items:flex-start;gap:22px;margin-top:22px;padding:22px 24px;background:#eef5ff;border:1px solid #dae7fa;border-radius:14px}
-.price-notice h3{flex:none;margin:0;font-size:18px;line-height:1.7;font-weight:800;color:var(--blue-dark)}
-.price-notice p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
-.price-notice strong{color:var(--navy);font-size:15px;font-weight:750}
-@media(max-width:780px){.price-notice{display:block;padding:18px;margin-top:18px}.price-notice h3{font-size:16px;margin-bottom:6px}.price-notice p,.price-notice strong{font-size:14px}}
+.price-notice{margin-top:26px;padding:28px;background:#f1f6ff;border:1px solid #d8e5f8;border-radius:16px}
+.price-notice-heading{max-width:760px}
+.price-notice-kicker{display:inline-block;font-size:13px;line-height:1.4;font-weight:800;color:var(--blue-dark);margin-bottom:8px}
+.price-notice h3{margin:0 0 10px;font-size:22px;line-height:1.4;color:var(--navy);letter-spacing:-.04em}
+.price-notice p{margin:0;color:var(--muted);font-size:14px;line-height:1.85}
+.price-reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.price-reasons section{padding:21px 19px;background:#fff;border:1px solid #e1e9f4;border-radius:12px}
+.price-reason-number{display:block;font-size:13px;line-height:1;font-weight:800;color:var(--blue-dark);margin-bottom:12px;font-variant-numeric:tabular-nums}
+.price-reasons h4{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--navy)}
+.price-notice-process{margin-top:20px;padding-top:18px;border-top:1px solid #d4e1f3}
+.price-notice-process strong{display:block;color:var(--blue-dark);font-size:15px;line-height:1.8;margin-bottom:7px}
+@media(max-width:1020px) and (min-width:781px){.price-reasons h4 br{display:none}}
+@media(max-width:780px){
+ .price-notice{padding:21px 17px;margin-top:20px}
+ .price-notice h3{font-size:19px}
+ .price-reasons{grid-template-columns:minmax(0,1fr);gap:11px;margin-top:18px}
+ .price-reasons section{padding:17px}
+ .price-reason-number{margin-bottom:8px}
+ .price-reasons h4{font-size:15px;margin-bottom:8px}
+ .price-reasons h4 br{display:none}
+ .price-notice-process strong{font-size:14px}
+}
