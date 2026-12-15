@@ -409,3 +409,35 @@ a{color:inherit;text-decoration:none}
 }
 
 .home h1 em{margin-left:.12em}
+
+/* Persistent consultation actions shared by all pages. */
+.consult-dock{position:fixed;right:22px;bottom:26px;z-index:45;width:194px;padding:11px;background:#fff;border:1px solid #d9e3f2;border-radius:19px;box-shadow:0 8px 30px #051c4224}
+.consult-dock-label{display:block;text-align:center;font-size:12px;font-weight:750;color:#4f627e;margin-bottom:8px}
+.consult-dock-links{display:grid;gap:8px}
+.consult-dock a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:65px;border-radius:12px;padding:10px 8px;line-height:1.3;transition:filter .15s,transform .15s}
+.consult-dock a:hover{filter:brightness(.96)}
+.consult-dock a:active{transform:translateY(1px)}
+.consult-dock a:focus-visible{outline:3px solid #051c42;outline-offset:3px}
+.consult-dock svg{width:25px;height:25px;flex:none}
+.consult-dock strong,.consult-dock small{display:block}
+.consult-dock strong{font-size:15px;font-weight:800}
+.consult-dock small{font-size:12px;margin-top:4px;font-weight:650;letter-spacing:0}
+.consult-phone{background:var(--blue);color:#fff}
+.consult-kakao{background:#fee500;color:#191919}
+@media(min-width:781px){.site-footer{padding-bottom:220px}}
+@media(max-width:780px){
+ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ .consult-dock{right:0;left:0;bottom:0;width:auto;padding:9px 4% calc(9px + env(safe-area-inset-bottom));border-radius:17px 17px 0 0;border-width:1px 0 0;box-shadow:0 -3px 20px #051c421a}
+ .consult-dock-label{display:none}
+ .consult-dock-links{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+ .consult-dock a{min-height:61px;padding:8px 4px;gap:8px}
+ .consult-dock strong{font-size:14px}
+ .consult-dock small{font-size:12px}
+ .consult-dock svg{width:23px;height:23px}
+}
+@media(max-width:340px){
+ .consult-dock a{gap:5px}
+ .consult-dock strong{font-size:13px}
+ .consult-dock small{font-size:11px}
+ .consult-dock svg{width:20px;height:20px}
+}
