@@ -613,3 +613,6 @@ a{color:inherit;text-decoration:none}
  .price-notice-process p{display:none}
 }
 @media(prefers-reduced-motion:reduce){.price-row-sparkle::after,.price-row-sparkle .sparkle-icon,.price-row-sparkle .p-val{animation:none}}
+
+/* Keep the existing JPEG untouched; approved additional rows are live text. */
+.price-poster-extra{padding:14px 18px 18px;border-top:1px solid var(--border);color:var(--text);background:#fff;font-size:14px;line-height:1.5}.price-poster-extra>strong{display:block;margin-bottom:6px;color:var(--navy)}.price-poster-extra>div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--border)}.price-poster-extra b{color:var(--blue-dark);white-space:nowrap}
