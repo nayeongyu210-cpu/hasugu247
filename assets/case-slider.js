@@ -6,10 +6,9 @@
     if (count < 2) return;
     const controls = document.createElement('div');
     controls.className = 'case-controls';
-    controls.innerHTML = '<button type="button" aria-label="이전 작업사진">←</button><span></span><button type="button" aria-label="다음 작업사진">→</button><button type="button"></button>';
+    controls.innerHTML = '<button type="button" aria-label="이전 작업사진">←</button><button type="button" aria-label="다음 작업사진">→</button><button type="button"></button>';
     rail.after(controls);
     const [prev, next, toggle] = controls.querySelectorAll('button');
-    const label = controls.querySelector('span');
     let timer, visible = false, touching = false, paused = reduced.matches;
     const step = () => rail.children[1].offsetLeft - rail.children[0].offsetLeft;
     const index = () => Math.max(0, Math.min(count - 1, Math.round(rail.scrollLeft / step()) || 0));
@@ -23,10 +22,6 @@
       rail.scrollTo({left:to * step(), behavior:reduced.matches || Math.abs(to-index()) > 1 ? 'instant' : 'smooth'});
       schedule();
     }
-    function refresh() {
-      label.textContent = (index()+1) + ' / ' + count;
-      schedule();
-    }
     function pause(value) {
       paused = value;
       toggle.textContent = paused ? '▶' : 'Ⅱ';
@@ -36,19 +31,18 @@
     prev.onclick = () => move(-1);
     next.onclick = () => move(1);
     toggle.onclick = () => pause(!paused);
-    rail.addEventListener('scroll', refresh, {passive:true});
+    rail.addEventListener('scroll', schedule, {passive:true});
     rail.addEventListener('touchstart', () => { touching = true; schedule(); }, {passive:true});
     for (const name of ['touchend','touchcancel'])
       rail.addEventListener(name, () => { touching = false; schedule(); }, {passive:true});
     rail.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) pause(true); });
     document.addEventListener('visibilitychange', schedule);
     reduced.addEventListener('change', () => pause(reduced.matches));
-    window.addEventListener('resize', refresh);
+    window.addEventListener('resize', schedule);
     new IntersectionObserver(([entry]) => {
       visible = entry.intersectionRatio >= 0.35;
       schedule();
     }, {threshold:0.35}).observe(rail);
     pause(paused);
-    refresh();
   });
 })();
