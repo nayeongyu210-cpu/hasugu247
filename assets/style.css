@@ -709,3 +709,41 @@ a{color:inherit;text-decoration:none}
  .case-grid .case-body h3{font-size:14px}
  .case-districts nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Keep the selected region, its district and the company gallery distinct. */
+.chosen-area{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;background:#f2f7ff;border-radius:13px;padding:15px 20px}
+.chosen-area span,.chosen-area a{font-size:14px;font-weight:700;color:var(--blue-dark)}
+.chosen-area strong{font-size:20px;color:var(--navy)}
+.chosen-area a{margin-left:auto;white-space:nowrap}
+.area-cases h2{font-size:clamp(21px,2vw,28px);margin:25px 0 16px;line-height:1.4;letter-spacing:-.05em}
+.area-cases .district-photos h2{font-size:20px;color:#364c69}
+.area-contact{color:var(--muted);margin:16px 0 0}
+.company-photos{border:1px solid var(--border);border-radius:14px;margin-top:26px}
+.company-photos summary{display:flex;align-items:center;justify-content:space-between;list-style:none;padding:17px 20px;cursor:pointer;font-weight:720;line-height:1.4}
+.company-photos summary::-webkit-details-marker{display:none}
+.company-photos summary::after{content:'펼치기 ⌄';font-size:14px;margin-left:10px;color:var(--blue-dark);white-space:nowrap}
+.company-photos[open] summary::after{content:'접기 ⌃'}
+.company-photos[open]{padding-bottom:22px}
+.district-note{display:block;color:var(--muted);font-size:12px;margin:3px 0}
+@media(min-width:781px){
+ .area-cases .case-rail{width:100%}
+ .company-photos .case-rail{width:calc(100% - 40px)}
+ .area-cases .case-rail:has(>.case-card:only-child){display:block}
+ .area-cases .case-card:only-child{display:grid;grid-template-columns:minmax(200px,28%) minmax(0,1fr);align-items:center}
+ .area-cases .case-card:only-child .case-body{padding:23px 5%}
+ .area-cases .case-card:only-child h3{display:block;font-size:21px}
+ .area-cases .case-card:only-child p{display:block;font-size:16px;margin-top:12px}
+ .area-cases .case-card:only-child .case-body:after{display:block;content:'작업 과정 보기 →';color:var(--blue-dark);font-size:15px;font-weight:700;margin-top:18px}
+ .area-cases .case-rail:has(>.case-card:nth-child(2):last-child),
+ .area-cases .case-rail:has(>.case-card:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
+}
+@media(max-width:780px){
+ .chosen-area{gap:4px 9px;padding:12px 14px}
+ .chosen-area strong{font-size:16px}
+ .chosen-area span,.chosen-area a{font-size:13px}
+ .company-photos summary{padding:16px 12px;font-size:15px}
+ .company-photos summary:after{font-size:13px}
+ .area-cases h2,.area-cases .district-photos h2{font-size:19px;margin:19px 0 14px}
+ .area-cases .case-rail{width:100%}
+ .company-photos .case-rail{width:92%}
+}

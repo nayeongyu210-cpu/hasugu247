@@ -167,3 +167,60 @@ test('Work totals do not appear on the home, region, archive, service or AI guid
     assert.doesNotMatch(html, /\d+\s*건(?:\s|<|\)|"|$)|전국 전체\s*\(\d+\)|(?:서울|경기|경북)\s*\(\d+\)/);
   }
 });
+
+test('A city includes all its districts, but a district cannot return neighboring municipalities', () => {
+  const city = '성남시';
+  const cityCases = expected(c=>c.cityKey.startsWith('gyeonggi/성남시-'));
+  assert.deepEqual(allPages('gyeonggi',city),cityCases);
+  assert.deepEqual(allPages('gyeonggi','성남시-분당구','정자동'),['case-069']);
+  assert.deepEqual(allPages('gyeonggi','수원시-장안구','정자동'),['case-077']);
+  assert.deepEqual(allPages('gyeonggi','수원시-팔달구'),[]);
+  assert.deepEqual(allPages('sejong'),[]);
+  assert.deepEqual(allPages('seoul','관악구','강남구'),[]);
+  assert.deepEqual(allPages('seoul','성남시-분당구'),[]);
+  assert.deepEqual(allPages('gyeonggi','광주시','수완동'),[]);
+  const cityHtml=render.renderRegion(render.parseRegionRoute('gyeonggi/성남시').region);
+  assert.ok(links(cityHtml).some(a=>a.href.includes('city=') && new URL(a.href,site.origin).searchParams.get('city')===city));
+  const search=render.renderWorkcasesList('gyeonggi',1,'성남시-분당구');
+  assert.match(search,/name="city" value="성남시-분당구"/);
+  assert.match(search,/name="sido" value="gyeonggi"/);
+});
+
+test('Local photo sections and search schema respect the page boundary across all region and service URLs', () => {
+  const routes=render.sitemapGroups();
+  const byKey=new Map();
+  function add(key,c){
+    if(!byKey.has(key))byKey.set(key,new Set());
+    byKey.get(key).add(c.slug);
+  }
+  for (const c of cases) {
+    add(c.sidoKey,c);
+    add(c.cityKey,c);
+    const [province, district] = c.cityKey.split('/');
+    add(province+'/'+district.split('-')[0],c);
+    add(c.regionKey,c);
+    add(c.cityKey+'/'+c.dong,c);
+  }
+  const seen = new Set();
+  for(const path of [...routes.regions,...routes.services]){
+    const {region,service}=render.parseRegionRoute(path.slice('/regions/'.length));
+    const html=render.renderRegion(region,service);
+    const correct = byKey.get(region.key) || new Set();
+    const rail=main(html).split('class="section area-cases"')[1].split('</section>')[0];
+    const own = rail.split('data-case-scope="').filter(part=>part.startsWith('local"'))
+      .flatMap(part=>[...part.matchAll(/href="\/workcases\/(case-\d+)"/g)].map(v=>v[1]));
+    assert.equal(own.length,Math.min(6,correct.size),region.key);
+    for(const slug of own){assert.ok(correct.has(slug),region.key+' '+slug);seen.add(slug);}
+    const schemaIds=(schema(html,'ItemList')?.itemListElement || []).map(it=>it.url.split('/').pop());
+    assert.deepEqual(schemaIds,own,region.key);
+    const all=[...rail.matchAll(/href="\/workcases\/(case-\d+)"/g)].map(v=>v[1]);
+    assert.equal(all.length,6,region.key);
+    assert.equal(new Set(all).size,6,region.key);
+    if (['province','city'].includes(region.kind)){
+      assert.doesNotMatch(rail,/data-case-scope="company" open/);
+      const beforeDrawer=rail.split('<details')[0];
+      assert.deepEqual([...beforeDrawer.matchAll(/href="\/workcases\/(case-\d+)"/g)].map(v=>v[1]),own,region.key);
+    }
+  }
+  assert.equal(seen.size,cases.length);
+});
