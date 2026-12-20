@@ -186,6 +186,38 @@ test('A city includes all its districts, but a district cannot return neighborin
   assert.match(search,/name="sido" value="gyeonggi"/);
 });
 
+test('Only the correct town shows the linked field report and its visible summary', () => {
+  for (const [key, id, symptoms] of [
+    ['seoul/강서구/화곡동','224521252599','싱크대 아래로 물이 넘쳤습니다'],
+    ['gyeonggi/성남시-분당구/정자동','224523226428','욕실과 세탁실 배수구가 동시에 역류했습니다']
+  ]) {
+    const html = render.renderRegion(render.parseRegionRoute(key).region);
+    const [post] = schema(html,'Service').subjectOf;
+    assert.equal(post.url,'https://blog.naver.com/mnf6560/' + id);
+    assert.ok(post.description.includes(symptoms));
+    const beforeDistrict = main(html).split('data-case-scope="district"')[0];
+    assert.ok(beforeDistrict.includes(post.description) && beforeDistrict.includes(post.url));
+    assert.ok(post.contentLocation.name.endsWith(key.split('/').pop()));
+  }
+  for (const key of ['seoul/강서구/화곡1동','gyeonggi/수원시-장안구/정자동','gyeonggi/수원시-팔달구/인계동']) {
+    const html = render.renderRegion(render.parseRegionRoute(key).region);
+    assert.equal(schema(html,'Service').subjectOf,undefined);
+    assert.doesNotMatch(main(html), /class="field-stories"/);
+  }
+});
+
+test('Living areas use the linked district for both the gallery and its archive link', () => {
+  for (const [area, district] of [['동탄신도시','동탄구'],['봉담','효행구'],['병점','병점구'],['향남','만세구']]) {
+    const region = render.parseRegionRoute('gyeonggi/화성시/' + area).region;
+    const html = render.renderRegion(region);
+    const city = '화성시-' + district;
+    assert.ok(main(html).includes('화성시 ' + district + ' 작업사진'));
+    assert.ok(links(html).some(a => a.href.startsWith('/workcases?') &&
+      new URL(a.href,site.origin).searchParams.get('city') === city));
+    assert.equal(schema(html,'ItemList'),undefined);
+  }
+});
+
 test('Local photo sections and search schema respect the page boundary across all region and service URLs', () => {
   const routes=render.sitemapGroups();
   const byKey=new Map();
@@ -216,10 +248,27 @@ test('Local photo sections and search schema respect the page boundary across al
     const all=[...rail.matchAll(/href="\/workcases\/(case-\d+)"/g)].map(v=>v[1]);
     assert.equal(all.length,6,region.key);
     assert.equal(new Set(all).size,6,region.key);
-    if (['province','city'].includes(region.kind)){
-      assert.doesNotMatch(rail,/data-case-scope="company" open/);
-      const beforeDrawer=rail.split('<details')[0];
-      assert.deepEqual([...beforeDrawer.matchAll(/href="\/workcases\/(case-\d+)"/g)].map(v=>v[1]),own,region.key);
+    assert.doesNotMatch(rail,/<details\b[^>]*\bopen\b/,region.key);
+    const beforeDrawer=rail.split('<details')[0];
+    const visible=[...beforeDrawer.matchAll(/href="\/workcases\/(case-\d+)"/g)].map(v=>v[1]);
+    assert.deepEqual(visible.slice(0,own.length),own,region.key);
+    if (visible.length < 6) {
+      assert.match(rail,/<div data-nosnippet><details class="company-photos" data-case-scope="company">/);
+      assert.match(rail,/<summary>하수구해결대 다른 지역 작업사진<\/summary>/);
+    }
+    if (['province','city'].includes(region.kind)) {
+      assert.deepEqual(visible,own,region.key);
+    } else {
+      let parent = region.key.split('/').slice(0,2).join('/');
+      const districts = new Set((region.officialKeys || []).map(k=>k.split('/').slice(0,2).join('/')));
+      const [only] = districts;
+      if (districts.size === 1 && only.startsWith(parent+'-')) parent=only;
+      const allowed = new Set([...correct,...(byKey.get(parent) || [])]);
+      assert.equal(visible.length,Math.min(6,allowed.size),region.key);
+      for (const slug of visible) assert.ok(allowed.has(slug),region.key+' '+slug);
+      if (!visible.length && !beforeDrawer.includes('class="field-stories"')) {
+        assert.match(beforeDrawer,/class="area-contact"/,region.key);
+      }
     }
   }
   assert.equal(seen.size,cases.length);
