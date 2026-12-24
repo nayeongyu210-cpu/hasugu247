@@ -747,3 +747,36 @@ a{color:inherit;text-decoration:none}
  .area-cases .case-rail{width:100%}
  .company-photos .case-rail{width:92%}
 }
+
+/* Regional intake and address help */
+.local-guide{padding:36px 0 0}
+.guide-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.guide-layout>div{padding:22px 24px;border-radius:16px;border:1px solid var(--border);align-self:stretch}
+.guide-layout h2,.local-links h2{font-size:clamp(19px,2vw,22px);font-weight:780;letter-spacing:-.045em;line-height:1.42;margin:0;color:var(--navy)}
+.guide-layout p{margin:9px 0 0;color:#374c6b;line-height:1.7}
+.guide-layout .address-guide{background:#f4f8ff;border-color:#e4ecfa}
+.address-guide small{display:block;color:var(--muted);margin-top:12px;font-size:13px}
+.address-guide small a{text-decoration:underline;text-underline-offset:2px}
+.guide-story,.local-guide summary,.local-links summary{color:var(--blue-dark);font-weight:700;cursor:pointer;margin-top:14px}
+.guide-story{display:inline-block}
+.address-options{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.address-options>*{font-size:14px;padding:5px 11px;background:white;border:1px solid #dae6fa;border-radius:8px}
+.address-options a{color:var(--blue-dark);font-weight:680}
+.address-options a:hover,.address-options a:focus-visible{background:var(--blue-dark);color:white}
+.consult-guide label{margin-top:14px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.consult-guide select,.consult-guide textarea{min-width:0;max-width:100%;font:inherit;color:var(--text);padding:9px;border-radius:8px;border:1px solid #b6c6e0;background:#fff;font-size:16px;font-weight:500}
+.consult-guide select{flex:1}
+.consult-guide textarea{width:100%;display:block;margin:12px 0;resize:vertical;line-height:1.55}
+.consult-guide button{border:0;background:var(--blue-dark);color:white;border-radius:9px;font:inherit;font-weight:700;padding:10px 16px;cursor:pointer;margin-right:10px}
+.consult-answer span{font-size:14px;color:var(--blue-dark)}
+.local-guide+.area-cases{padding:28px 0}
+.local-links{border-top:1px solid var(--border);padding-top:24px}
+@media(max-width:780px){
+ .local-guide{padding-top:20px}
+ .guide-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .guide-layout>div{padding:17px}
+ .guide-layout p{font-size:15px;line-height:1.6}
+ .local-guide+.area-cases{padding:20px 0}
+ .consult-guide label{gap:8px}
+ .consult-answer span{display:block;margin-top:6px}
+}
