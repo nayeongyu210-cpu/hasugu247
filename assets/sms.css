@@ -43,3 +43,21 @@ body:has(#sms-consult[open]){overflow:hidden}
  .consult-dock-links .consult-phone svg{display:none}
 }
 @media(max-height:500px){#sms-consult header{position:static}}
+
+.inline-sms{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;min-height:52px;border-radius:13px;background:var(--blue);color:white;font-size:17px;font-weight:760;box-shadow:0 5px 14px #0759e621}
+.inline-sms:hover{background:var(--blue-dark)}
+.inline-sms:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.intro-contact{margin-top:18px;max-width:100%}
+.intro-contact .inline-sms{width:100%;max-width:412px}
+.home .intro-contact .hero-actions{margin-top:10px}
+.sms-in-page{margin:24px auto 0;padding:22px clamp(16px,3vw,36px);background:#eaf3ff;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:clamp(24px,7vw,92px);color:var(--navy)}
+.sms-in-page strong{font-size:21px;letter-spacing:-.045em}
+.sms-in-page p{margin:4px 0 0;font-size:15px;color:#405979}
+@media(max-width:780px){
+ .intro-contact{width:min(100%,410px);margin-top:16px}
+ .home .intro-contact .hero-actions{display:none}
+ .sms-in-page{flex-direction:column;text-align:center;gap:14px}
+ .sms-in-page .inline-sms{width:min(100%,410px)}
+ .sms-in-page strong{font-size:19px}
+ .sms-in-page p{font-size:14px}
+}
