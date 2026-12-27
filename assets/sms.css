@@ -34,9 +34,13 @@ body:has(#sms-consult[open]){overflow:hidden}
  .consult-dock-label{display:none}
  .consult-dock{padding:8px 3% calc(8px + env(safe-area-inset-bottom))}
 }
+.price-grid .price-row .p-val{justify-self:end;text-align:right;font-variant-numeric:tabular-nums;flex-shrink:0}
 @media(max-width:520px){
- .price-row.dual-rate{grid-template-columns:1fr;gap:4px}
- .price-row.dual-rate .p-val{justify-self:start}
+ .price-grid .price-row:not(.price-row-sparkle){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:baseline}
+ .price-grid .price-row:not(.price-row-sparkle)>div:first-child{display:contents}
+ .price-grid .price-row:not(.price-row-sparkle) .p-desc{grid-area:2/1/3/-1;margin:0}
+ .price-grid .price-row:not(.price-row-sparkle) .p-val{grid-area:1/2;white-space:nowrap}
+ .price-grid .price-row .p-name,.price-grid .price-row .p-val{font-size:clamp(14px,4.15vw,16px)}
 }
 @media(max-width:780px){
  .consult-dock-links .consult-phone small{display:block;font-size:clamp(10px,2.9vw,12px);margin:2px 0 0}
