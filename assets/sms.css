@@ -1,0 +1,45 @@
+.consult-sms{background:#e6f0ff;color:#064cbf}
+.consult-dock .consult-sms{min-height:52px}
+.sms-start{display:inline-block;background:var(--blue);color:white;font-weight:750;border-radius:12px;padding:12px 18px;margin-top:14px}
+#sms-consult{color:var(--navy);border:0;border-radius:22px;width:min(94%,480px);max-width:none;max-height:91vh;max-height:91dvh;padding:0;overscroll-behavior:contain;box-shadow:0 20px 80px #00183b35}
+#sms-consult::backdrop{background:#02183288}
+body:has(#sms-consult[open]){overflow:hidden}
+#sms-consult header,#sms-consult .sms-bottom{position:sticky;background:white;z-index:1;padding:12px 18px}
+#sms-consult header{top:0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #edf1f7}
+#sms-consult h2{font-size:20px;margin:0}
+#sms-consult button{font:inherit;border:none;cursor:pointer;color:var(--navy);background:#edf3fc;border-radius:10px}
+#sms-consult .sms-close{font-size:24px;width:38px;height:38px;line-height:1}
+#sms-consult form{padding:14px 18px 0}
+#sms-consult fieldset{padding:0;border:0;margin:13px 0;min-width:0}
+#sms-consult legend,#sms-consult .sms-label{display:block;font-weight:750;font-size:15px;padding:0;margin-bottom:6px}
+.sms-choices{display:flex;gap:6px;flex-wrap:wrap}
+.sms-choices label{position:relative;flex:auto}
+.sms-choices input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sms-choices span{display:block;text-align:center;border:1px solid #d6e0ee;border-radius:10px;padding:9px 7px;font-size:14px;font-weight:650}
+.sms-choices input:checked+span{background:#eaf2ff;color:var(--blue-dark);border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.sms-choices input:focus-visible+span{outline:3px solid var(--navy)}
+#sms-consult input[type=text],#sms-consult textarea{box-sizing:border-box;width:100%;font:inherit;font-size:16px;border:1px solid #c9d7ea;border-radius:10px;padding:10px;color:var(--navy);margin:0 0 6px}
+#sms-consult textarea{background:#f5f8fc;font-size:14px;resize:vertical}
+#sms-consult .sms-bottom{bottom:0;border-top:1px solid #e2eaf5;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.sms-bottom>div{display:flex;gap:8px}
+.sms-send,.sms-copy{padding:12px;text-align:center;font-weight:750;border-radius:11px}
+.sms-send{background:var(--blue);color:white;flex:auto}
+.sms-bottom small{display:block;text-align:center;font-size:12px;color:#465e7b;margin-top:6px}
+@media(max-width:780px){
+ .consult-dock-links{grid-template-columns:1.25fr 1fr 1fr;gap:6px}
+ .consult-dock-links a{min-width:0;padding:7px 1px;gap:3px;text-align:center;flex-direction:column}
+ .consult-dock-links svg{width:20px;height:20px}
+ .consult-dock-links strong{font-size:clamp(12px,3.45vw,15px)}
+ .consult-dock-links small{display:none}
+ .consult-dock-label{display:none}
+ .consult-dock{padding:8px 3% calc(8px + env(safe-area-inset-bottom))}
+}
+@media(max-width:520px){
+ .price-row.dual-rate{grid-template-columns:1fr;gap:4px}
+ .price-row.dual-rate .p-val{justify-self:start}
+}
+@media(max-width:780px){
+ .consult-dock-links .consult-phone small{display:block;font-size:clamp(10px,2.9vw,12px);margin:2px 0 0}
+ .consult-dock-links .consult-phone svg{display:none}
+}
+@media(max-height:500px){#sms-consult header{position:static}}
