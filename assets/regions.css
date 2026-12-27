@@ -1,0 +1,34 @@
+/* Reuse the homepage team illustration and typography across the area routes. */
+.region-hero{padding:46px 0 40px}
+.region-hero .team-stage{grid-row:1/6;isolation:isolate}
+.region-hero h1 span{font-size:clamp(24px,2.6vw,36px);line-height:1.28;text-wrap:balance}
+.region-hero h1 .region-service{font-size:.42em;color:#385881}
+.region-cost{max-width:100%;text-wrap:balance}
+.region-cost .rates>div:first-child{color:var(--navy);font-weight:760}
+.region-switch{justify-self:start;display:inline-flex;align-items:center;gap:8px;color:var(--blue-dark);font-size:15px;font-weight:700;padding:12px 0}
+.region-switch:hover{text-decoration:underline}
+.region-trail .breadcrumb{margin:0;padding:18px 0;border-bottom:1px solid var(--border);align-items:center;font-size:13px}
+.region-trail .breadcrumb span:last-child{color:var(--blue-dark);font-weight:700}
+.guide-layout>div{border-radius:20px;box-shadow:0 6px 22px #163c7809}
+.guide-layout h2:before{content:"";display:block;width:28px;height:4px;background:var(--blue);margin-bottom:14px;border-radius:4px}
+.local-links .link-pill{background:#f3f7ff;color:var(--blue-dark);border-color:#dce9ff}
+.local-links .link-pill:hover{background:var(--blue);color:white}
+.region-picker{background:linear-gradient(106deg,#f8fbff,#e3efff);color:var(--navy);padding:32px 0}
+.region-picker .area-hours{color:var(--blue-dark)}
+.region-picker .team-stage{width:210px;margin:0 auto 12px;position:relative;isolation:isolate}
+.region-picker .area-top>div{text-align:center}
+@media(max-width:780px){
+ .region-hero{padding:24px 0 12px}
+ .region-hero h1 span{font-size:clamp(20px,5.7vw,27px)}
+ .region-hero .team-stage{width:min(85%,320px,42svh);margin:12px auto 16px}
+ .region-hero .hero-actions{display:none}
+ .region-hero .assurance{justify-content:center;flex-wrap:wrap;row-gap:2px}
+ .region-switch{font-size:14px;margin-top:4px}
+ .region-trail .breadcrumb{font-size:12px;gap:4px;padding:14px 0}
+ .region-picker .area-top>div:first-child{grid-column:1/-1}
+ .region-picker .team-stage{width:min(58%,205px)}
+}
+@media(max-height:680px) and (max-width:780px){
+ .region-hero{padding-top:14px}
+ .region-hero .team-stage{width:min(74%,35svh);margin:8px auto}
+}
