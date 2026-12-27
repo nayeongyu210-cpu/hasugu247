@@ -21,6 +21,41 @@
     city.required = ['gwangju','jeonnam'].includes(province.value);
     updateTowns();
   }
+  // Both controls use the same region data and cascade. Only the finder navigates.
+  function addSmsPicker() {
+    const input = document.querySelector('#sms-area');
+    if (!input || input.value) return;
+    const picker = document.createElement('div');
+    picker.className = 'sms-region';
+    const source = [province,city,town];
+    const fields = source.map(el => {
+      const copy = el.cloneNode(true);
+      copy.required = false;
+      copy.setAttribute('aria-label','문자 상담 ' + el.getAttribute('aria-label'));
+      picker.append(copy);
+      return copy;
+    });
+    function sync() {
+      fields.forEach((field,i) => {
+        const original = source[i];
+        if (i) field.replaceChildren(...Array.from(original.options, o=>o.cloneNode(true)));
+        field.disabled = original.disabled;
+        field.value = original.value;
+      });
+      const names = source.map(el => el.value ? el.selectedOptions[0].textContent : '');
+      if (names[0] === '세종' && names[1] === '세종시') names.shift();
+      input.value = names.filter(n=>n && n !== '(직할)').join(' ');
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+    fields.forEach((field,i) => field.addEventListener('change', () => {
+      source[i].value = field.value;
+      source[i].dispatchEvent(new Event('change',{bubbles:true}));
+    }));
+    form.addEventListener('change',sync);
+    input.before(picker);
+    input.placeholder = '지역 직접 입력 또는 수정';
+    if (province.value) sync();
+  }
   function build(rows) {
     for (const [key] of rows) {
       let [area, district, neighborhood] = key.split('/');
@@ -56,6 +91,7 @@
     build(rows);
     province.disabled = false;
     submit.disabled = false;
+    addSmsPicker();
   }).catch(() => {
     message.hidden = false;
     message.innerHTML = '지역 목록을 불러오지 못했습니다. <a href="/regions#province-list">시·도별 목록에서 선택해 주세요.</a>';
